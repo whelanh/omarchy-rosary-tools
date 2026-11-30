@@ -70,11 +70,16 @@ remove_hooks() {
     "$HOOK_DIR/theme-set.d/theme-set.hook" "$HOOK_DIR/post-boot.d/post-boot.hook"
 }
 
-remove_extras() {
+remove_rice_extras() {
   local file
-  for file in cursor fastfetch.jsonc fastfetch-logo.txt lazygit.yml login.wav shell.sh starship.toml; do
+  for file in fastfetch.jsonc fastfetch-logo.txt lazygit.yml login.wav shell.sh starship.toml; do
     rm -f "$THEME_DIR/extras/$file"
   done
+}
+
+remove_extras() {
+  remove_rice_extras
+  rm -f "$THEME_DIR/extras/cursor"
   rmdir "$THEME_DIR/extras" 2>/dev/null || true
 }
 
@@ -146,6 +151,8 @@ if ((rice)); then
   echo "✝ Copying the optional rice into the theme package"
   mkdir -p "$THEME_DIR/extras"
   cp -a "$SRC/extras/." "$THEME_DIR/extras/"
+else
+  remove_rice_extras
 fi
 
 if ((!cursors)); then
@@ -199,7 +206,7 @@ elif ((cursors)); then
   gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR" >/dev/null 2>&1 || true
   hyprctl setcursor "$CURSOR" "${XCURSOR_SIZE:-24}" >/dev/null 2>&1 || true
   echo "  note: Living Themes is not installed, so the prompt, fastfetch, lazygit and"
-  echo "        fzf/eza extras stay in the theme's extras/ folder until you install it."
+  echo "        fzf/eza extras are not applied. Install Living Themes to use them."
 fi
 
 echo "✝ Switching to $TITLE"
