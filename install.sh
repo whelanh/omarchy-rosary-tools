@@ -44,7 +44,7 @@ for arg in "$@"; do
   --keep-theme) keep_theme=1 ;;
   --yes | -y) : ;;
   -h | --help)
-    sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
     exit 0
     ;;
   *)
