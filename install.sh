@@ -65,9 +65,15 @@ disable_rotation() {
 }
 
 remove_hooks() {
-  # Also the generic names older installers wrote.
-  rm -f "$HOOK_DIR/theme-set.d/rosary.hook" "$HOOK_DIR/post-boot.d/rosary.hook" \
-    "$HOOK_DIR/theme-set.d/theme-set.hook" "$HOOK_DIR/post-boot.d/post-boot.hook"
+  local path
+  rm -f "$HOOK_DIR/theme-set.d/rosary.hook" "$HOOK_DIR/post-boot.d/rosary.hook"
+  # Older installers copied the hooks under generic names. Remove one only when
+  # it is still ours, so another theme's hook is left alone.
+  for path in "$HOOK_DIR/theme-set.d/theme-set.hook" "$HOOK_DIR/post-boot.d/post-boot.hook"; do
+    if [[ -f $path ]] && grep -q 'rosary-daily' "$path" 2>/dev/null; then
+      rm -f "$path"
+    fi
+  done
 }
 
 remove_rice_extras() {
